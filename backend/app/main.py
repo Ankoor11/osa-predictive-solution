@@ -65,7 +65,7 @@ app = FastAPI(
 # ─── CORS ────────────────────────────────────────────────────────────────────────
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.cors_origins,
+    allow_origins=["*"],  # Allow any mobile device IP on local WiFi
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
