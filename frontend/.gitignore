@@ -12,6 +12,12 @@ dist
 dist-ssr
 *.local
 
+# Environment variables — keep .env out of source control
+.env
+.env.local
+.env.*.local
+# .env.example is safe to commit (no secrets)
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
