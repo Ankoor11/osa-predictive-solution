@@ -8,6 +8,7 @@ import RealTimeMonitoring from './pages/RealTimeMonitoring'
 import Explainability from './pages/Explainability'
 import Recommendations from './pages/Recommendations'
 import Settings from './pages/Settings'
+import WebSensor from './pages/WebSensor'
 
 export default function App() {
   return (
@@ -19,6 +20,7 @@ export default function App() {
           <Route path="/predict" element={<StaticPrediction />} />
           <Route path="/timeseries" element={<TimeSeriesUpload />} />
           <Route path="/monitoring" element={<RealTimeMonitoring />} />
+          <Route path="/sensor" element={<WebSensor />} />
           <Route path="/explainability" element={<Explainability />} />
           <Route path="/recommendations" element={<Recommendations />} />
           <Route path="/settings" element={<Settings />} />

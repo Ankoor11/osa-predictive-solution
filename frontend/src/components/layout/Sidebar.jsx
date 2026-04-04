@@ -1,7 +1,7 @@
 import { NavLink } from 'react-router-dom'
 import {
   LayoutDashboard, Brain, Upload, Radio,
-  Lightbulb, HeartPulse, Settings, Activity
+  Lightbulb, HeartPulse, Settings, Activity, Camera
 } from 'lucide-react'
 import { useTheme } from '../../context/ThemeContext'
 
@@ -10,6 +10,7 @@ const navItems = [
   { to: '/predict', icon: Brain, label: 'Static Prediction' },
   { to: '/timeseries', icon: Upload, label: 'Time-Series Data' },
   { to: '/monitoring', icon: Radio, label: 'Real-Time Monitor' },
+  { to: '/sensor', icon: Camera, label: 'Live Sensor' },
   { to: '/explainability', icon: Lightbulb, label: 'XAI Insights' },
   { to: '/recommendations', icon: HeartPulse, label: 'Recommendations' },
   { to: '/settings', icon: Settings, label: 'Settings' },
