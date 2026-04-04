@@ -89,9 +89,9 @@ async def global_exception_handler(request: Request, exc: Exception) -> JSONResp
 
 
 # ─── Routers ─────────────────────────────────────────────────────────────────────
-app.include_router(predict.router, tags=["Prediction"])
-app.include_router(timeseries.router, tags=["Time-Series"])
-app.include_router(explain.router, tags=["Explainability"])
+app.include_router(predict.router, prefix="/api/v1", tags=["Prediction"])
+app.include_router(timeseries.router, prefix="/api/v1", tags=["Time-Series"])
+app.include_router(explain.router, prefix="/api/v1", tags=["Explainability"])
 
 
 # ─── Health check ────────────────────────────────────────────────────────────────

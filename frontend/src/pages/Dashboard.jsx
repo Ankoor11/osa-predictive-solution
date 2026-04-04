@@ -45,7 +45,11 @@ export default function Dashboard() {
 
   useEffect(() => {
     // Check backend health
-    fetch('/api/health')
+    const healthUrl = import.meta.env.VITE_API_BASE_URL 
+      ? `${import.meta.env.VITE_API_BASE_URL}/health`
+      : '/api/health'
+      
+    fetch(healthUrl)
       .then(res => res.json())
       .then(status => setBackendStatus(status))
       .catch(err => {
