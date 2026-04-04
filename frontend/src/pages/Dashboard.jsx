@@ -41,8 +41,19 @@ export default function Dashboard() {
   const [data, setData] = useState(null)
   const [loading, setLoading] = useState(true)
 
+  const [backendStatus, setBackendStatus] = useState(null)
+
   useEffect(() => {
-    // Simulate API call
+    // Check backend health
+    fetch('/api/health')
+      .then(res => res.json())
+      .then(status => setBackendStatus(status))
+      .catch(err => {
+        console.error('Backend unreachable:', err)
+        setBackendStatus({ status: 'error' })
+      })
+
+    // Simulate API call for data
     const timer = setTimeout(() => {
       setData(mockDashboardData)
       setLoading(false)
@@ -79,6 +90,30 @@ export default function Dashboard() {
       <div className="page-header">
         <h1 className="page-title">Dashboard</h1>
         <p className="page-subtitle">Your OSA risk overview and health insights</p>
+
+        {backendStatus && (
+          <div style={{
+            marginTop: 12,
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: 8,
+            padding: '4px 12px',
+            borderRadius: 999,
+            fontSize: '0.75rem',
+            fontWeight: 600,
+            background: backendStatus.status === 'ok' ? 'var(--risk-low-bg)' : 'var(--risk-high-bg)',
+            color: backendStatus.status === 'ok' ? 'var(--risk-low)' : 'var(--risk-high)',
+          }}>
+            <div style={{
+              width: 6, height: 6, borderRadius: '50%',
+              background: backendStatus.status === 'ok' ? 'var(--risk-low)' : 'var(--risk-high)',
+              boxShadow: `0 0 4px ${backendStatus.status === 'ok' ? 'var(--risk-low)' : 'var(--risk-high)'}`
+            }} />
+            {backendStatus.status === 'ok'
+              ? `System Online (Models: ${backendStatus.models})`
+              : 'System Offline — Backend Unreachable'}
+          </div>
+        )}
       </div>
 
       {/* Top cards */}

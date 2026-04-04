@@ -98,14 +98,30 @@ export default function StaticPrediction() {
     setError(null)
     setResult(null)
 
+    // Convert numeric fields to numbers; keep select as strings
+    const payload = { ...form }
+    formFields.forEach(field => {
+      if (field.type === 'number') {
+        const val = payload[field.key]
+        payload[field.key] = val === '' ? 0 : parseFloat(val)
+      }
+    })
+
     try {
-      // Try real API first, fallback to mock
-      const res = await predictStatic(form)
+      // Try real API first
+      const res = await predictStatic(payload)
       setResult(res)
-    } catch {
-      // Use mock data as fallback
+    } catch (err) {
+      console.error('Prediction failed:', err)
+      setError(err.message || 'Failed to connect to the prediction server.')
+      // Fallback to mock data for demonstration
       await new Promise(r => setTimeout(r, 1500))
-      setResult(mockStaticPrediction)
+      setResult({
+        ...mockStaticPrediction,
+        risk_score: mockStaticPrediction.riskScore,
+        risk_level: mockStaticPrediction.riskLevel,
+        feature_importance: mockStaticPrediction.featureImportance
+      })
     } finally {
       setLoading(false)
     }
@@ -205,9 +221,9 @@ export default function StaticPrediction() {
                 <CheckCircle size={16} />
                 Analysis Complete
               </div>
-              <RiskScoreRing score={result.riskScore} size={160} strokeWidth={12} />
-              <div className={`risk-badge ${result.riskLevel}`}>
-                {result.riskLevel} risk
+              <RiskScoreRing score={result.risk_score} size={160} strokeWidth={12} />
+              <div className={`risk-badge ${result.risk_level}`}>
+                {result.risk_level} risk
               </div>
               <p style={{
                 fontSize: '0.875rem',
@@ -227,7 +243,7 @@ export default function StaticPrediction() {
               </div>
               <ResponsiveContainer width="100%" height={320}>
                 <BarChart
-                  data={result.featureImportance}
+                  data={result.feature_importance}
                   layout="vertical"
                   margin={{ top: 0, right: 10, left: 0, bottom: 0 }}
                 >
@@ -249,7 +265,7 @@ export default function StaticPrediction() {
                   />
                   <Tooltip content={<ImportanceTooltip />} />
                   <Bar dataKey="importance" radius={[0, 6, 6, 0]} barSize={20}>
-                    {result.featureImportance.map((entry, i) => (
+                    {result.feature_importance.map((entry, i) => (
                       <Cell
                         key={i}
                         fill={entry.direction === 'risk' ? 'var(--risk-high)' : 'var(--risk-low)'}

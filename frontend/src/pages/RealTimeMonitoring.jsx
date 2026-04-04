@@ -9,6 +9,7 @@ import {
 } from 'lucide-react'
 import RiskScoreRing from '../components/common/RiskScoreRing'
 import Alert from '../components/common/Alert'
+import { createStreamConnection } from '../services/api'
 import { generateLiveDataPoint } from '../data/mockData'
 
 const MAX_POINTS = 60
@@ -22,39 +23,72 @@ export default function RealTimeMonitoring() {
   const [liveRisk, setLiveRisk] = useState(45)
   const intervalRef = useRef(null)
   const prevPointRef = useRef(null)
+  const wsRef = useRef(null)
 
   const startStreaming = useCallback(() => {
     setIsStreaming(true)
     setAlerts([])
 
-    intervalRef.current = setInterval(() => {
-      const point = generateLiveDataPoint(prevPointRef.current)
-      prevPointRef.current = point
-
-      const timeLabel = new Date(point.timestamp).toLocaleTimeString([], {
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit',
-      })
-
-      setCurrentData(point)
-      setLiveRisk(point.riskScore)
-
-      setHrData(prev => {
-        const next = [...prev, { time: timeLabel, hr: point.heart_rate }]
-        return next.length > MAX_POINTS ? next.slice(-MAX_POINTS) : next
-      })
-
-      setRrData(prev => {
-        const next = [...prev, { time: timeLabel, rr: point.rr_interval }]
-        return next.length > MAX_POINTS ? next.slice(-MAX_POINTS) : next
-      })
-
-      if (point.alerts?.length) {
+    const onMessage = (data) => {
+      // Handle error messages from server
+      if (data.error) {
         setAlerts(prev => [
-          ...point.alerts.map(a => ({ ...a, time: timeLabel, id: Date.now() + Math.random() })),
-          ...prev,
-        ].slice(0, 20))
+          { type: 'danger', message: data.detail, time: new Date().toLocaleTimeString(), id: Date.now() },
+          ...prev
+        ])
+        return
+      }
+
+      // Handle risk updates
+      if (data.risk_score !== undefined) {
+        setLiveRisk(data.risk_score)
+
+        const timeLabel = new Date().toLocaleTimeString([], {
+          hour: '2-digit', minute: '2-digit', second: '2-digit'
+        })
+
+        setHrData(prev => {
+          const next = [...prev, { time: timeLabel, hr: data.features?.mean_hr || 0 }]
+          return next.length > MAX_POINTS ? next.slice(-MAX_POINTS) : next
+        })
+
+        setRrData(prev => {
+          const next = [...prev, { time: timeLabel, rr: data.features?.rmssd || 0 }]
+          return next.length > MAX_POINTS ? next.slice(-MAX_POINTS) : next
+        })
+
+        // Add alerts if risk is high
+        if (data.risk_level === 'high') {
+          setAlerts(prev => [
+            { type: 'danger', message: 'High OSA risk detected in current window!', time: timeLabel, id: Date.now() },
+            ...prev
+          ].slice(0, 20))
+        }
+      }
+    }
+
+    const onError = (err) => {
+      console.error('WS Error:', err)
+      setIsStreaming(false)
+    }
+
+    wsRef.current = createStreamConnection(onMessage, onError)
+
+    // Simulate sending data if no real wearable available
+    intervalRef.current = setInterval(() => {
+      if (wsRef.current?.readyState === WebSocket.OPEN) {
+        const point = generateLiveDataPoint(prevPointRef.current)
+        prevPointRef.current = point
+        setCurrentData(point)
+
+        // Push raw frame to backend
+        wsRef.current.send(JSON.stringify({
+          heart_rate: point.heart_rate,
+          rr_interval: point.rr_interval,
+          accel_x: point.accel_x,
+          accel_y: point.accel_y,
+          accel_z: point.accel_z
+        }))
       }
     }, 1000)
   }, [])
@@ -64,6 +98,10 @@ export default function RealTimeMonitoring() {
     if (intervalRef.current) {
       clearInterval(intervalRef.current)
       intervalRef.current = null
+    }
+    if (wsRef.current) {
+      wsRef.current.close()
+      wsRef.current = null
     }
   }, [])
 

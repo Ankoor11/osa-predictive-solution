@@ -116,13 +116,13 @@ export default function TimeSeriesUpload() {
   // Downsample for charts
   const chartData = csvData
     ? csvData.filter((_, i) => i % Math.max(1, Math.floor(csvData.length / 200)) === 0).map((d, i) => ({
-        ...d,
-        idx: i,
-        time: d.timestamp ? new Date(d.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : i,
-        movement: Math.sqrt(
-          (d.accel_x || 0) ** 2 + (d.accel_y || 0) ** 2 + ((d.accel_z || 9.81) - 9.81) ** 2
-        ).toFixed(3),
-      }))
+      ...d,
+      idx: i,
+      time: d.timestamp ? new Date(d.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : i,
+      movement: Math.sqrt(
+        (d.accel_x || 0) ** 2 + (d.accel_y || 0) ** 2 + ((d.accel_z || 9.81) - 9.81) ** 2
+      ).toFixed(3),
+    }))
     : []
 
   return (
@@ -318,8 +318,8 @@ export default function TimeSeriesUpload() {
                 textAlign: 'center',
               }}>
                 <div style={{ fontWeight: 700, fontSize: '1.1rem' }}>Analysis Result</div>
-                <RiskScoreRing score={result.overallRisk} size={160} strokeWidth={12} />
-                <div className={`risk-badge ${result.riskLevel}`}>{result.riskLevel} risk</div>
+                <RiskScoreRing score={result.risk_score} size={160} strokeWidth={12} />
+                <div className={`risk-badge ${result.risk_level}`}>{result.risk_level} risk</div>
 
                 <div style={{ maxWidth: 600 }}>
                   {result.insights.map((insight, i) => (

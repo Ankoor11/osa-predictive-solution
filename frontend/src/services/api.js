@@ -25,7 +25,7 @@ api.interceptors.response.use(
 
 export const predictStatic = (data) => api.post('/predict-static', data)
 export const predictTimeSeries = (data) => api.post('/predict-timeseries', data)
-export const getExplanations = (params) => api.get('/explanations', { params })
+export const getExplanations = (params) => api.get('/explain', { params })
 
 // WebSocket connection for real-time streaming
 export function createStreamConnection(onMessage, onError) {
