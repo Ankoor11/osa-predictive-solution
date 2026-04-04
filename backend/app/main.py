@@ -26,7 +26,7 @@ from fastapi.responses import JSONResponse
 
 from app.core.config import settings
 from app.routes import explain, predict, timeseries
-from app.routes import physiological_routes, physiological_ws
+from app.routes import physiological_routes, physiological_ws, ippg_routes
 from app.services.model_loader import ModelRegistry
 
 # ─── Logging ────────────────────────────────────────────────────────────────────
@@ -92,6 +92,7 @@ async def global_exception_handler(request: Request, exc: Exception) -> JSONResp
 app.include_router(predict.router, prefix="/api/v1", tags=["Prediction"])
 app.include_router(timeseries.router, prefix="/api/v1", tags=["Time-Series"])
 app.include_router(explain.router, prefix="/api/v1", tags=["Explainability"])
+app.include_router(ippg_routes.router, tags=["IPPG"])
 
 
 # ─── Health check ────────────────────────────────────────────────────────────────
