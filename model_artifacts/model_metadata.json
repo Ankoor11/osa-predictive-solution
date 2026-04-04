@@ -1,0 +1,87 @@
+{
+  "feature_names": [
+    "bmi",
+    "age_years",
+    "gender",
+    "snoring_frequency_nights_per_week",
+    "sleep_duration_hours",
+    "smoking_status",
+    "smoking_intensity_cigarettes_per_day",
+    "alcohol_frequency",
+    "alcohol_drinks_per_week",
+    "exercise_days_per_week",
+    "exercise_duration_minutes"
+  ],
+  "target_column": "osa_risk_category",
+  "target_classes": [
+    "High Risk",
+    "Low Risk"
+  ],
+  "categorical_features": [
+    "gender",
+    "smoking_status",
+    "alcohol_frequency"
+  ],
+  "numeric_features": [
+    "bmi",
+    "age_years",
+    "snoring_frequency_nights_per_week",
+    "sleep_duration_hours",
+    "smoking_intensity_cigarettes_per_day",
+    "alcohol_drinks_per_week",
+    "exercise_days_per_week",
+    "exercise_duration_minutes"
+  ],
+  "training_metrics": {
+    "train_accuracy": 0.9978333333333333,
+    "test_accuracy": 0.7713333333333333,
+    "train_auc": 0.9999794167677909,
+    "test_auc": 0.8519254548666314
+  },
+  "feature_importance": [
+    {
+      "feature": "gender",
+      "importance": 0.29345881938934326
+    },
+    {
+      "feature": "snoring_frequency_nights_per_week",
+      "importance": 0.28716006875038147
+    },
+    {
+      "feature": "exercise_days_per_week",
+      "importance": 0.06830904632806778
+    },
+    {
+      "feature": "smoking_status",
+      "importance": 0.06154196709394455
+    },
+    {
+      "feature": "age_years",
+      "importance": 0.053358111530542374
+    },
+    {
+      "feature": "bmi",
+      "importance": 0.04566720128059387
+    },
+    {
+      "feature": "smoking_intensity_cigarettes_per_day",
+      "importance": 0.04074792191386223
+    },
+    {
+      "feature": "exercise_duration_minutes",
+      "importance": 0.03952004387974739
+    },
+    {
+      "feature": "sleep_duration_hours",
+      "importance": 0.038098063319921494
+    },
+    {
+      "feature": "alcohol_frequency",
+      "importance": 0.03684423118829727
+    },
+    {
+      "feature": "alcohol_drinks_per_week",
+      "importance": 0.035294581204652786
+    }
+  ]
+}
