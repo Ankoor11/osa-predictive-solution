@@ -65,6 +65,30 @@ class Settings(BaseSettings):
     ws_window_size: int = 60
     ws_push_interval: int = 10
 
+    # ── HRV Configuration ─────────────────────────────────────────────────────
+    hrv_window_size_sec: float = 60.0
+    hrv_window_overlap_pct: float = 50.0
+    hrv_ppg_sampling_hz: float = 100.0
+    hrv_filter_low_hz: float = 0.4
+    hrv_filter_high_hz: float = 4.0
+    hrv_filter_order: int = 4
+    hrv_min_rr_ms: float = 300.0
+    hrv_max_rr_ms: float = 2000.0
+    hrv_min_rr_per_window: int = 40
+
+    # ── Actinography Configuration ────────────────────────────────────────────
+    actin_window_size_sec: float = 60.0
+    actin_window_overlap_pct: float = 50.0
+    actin_accel_sampling_hz: float = 50.0
+    actin_movement_threshold_g: float = 0.05
+    actin_arousal_threshold_sd: float = 2.0
+
+    # ── CSV Export ────────────────────────────────────────────────────────────
+    csv_delimiter: str = ","
+    csv_encoding: str = "utf-8"
+    csv_include_timestamps: bool = True
+    csv_export_dir: str = "exports"
+
     # ── Versioning ────────────────────────────────────────────────────────────
     model_version: str = "1.0.0"
 

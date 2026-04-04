@@ -26,6 +26,7 @@ from fastapi.responses import JSONResponse
 
 from app.core.config import settings
 from app.routes import explain, predict, timeseries
+from app.routes import physiological_routes, physiological_ws
 from app.services.model_loader import ModelRegistry
 
 # ─── Logging ────────────────────────────────────────────────────────────────────
