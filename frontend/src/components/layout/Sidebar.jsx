@@ -13,6 +13,7 @@ const navItems = [
   { to: '/sensor', icon: Camera, label: 'Live Sensor' },
   { to: '/explainability', icon: Lightbulb, label: 'XAI Insights' },
   { to: '/recommendations', icon: HeartPulse, label: 'Recommendations' },
+  { to: '/actigraphy', icon: Activity, label: 'Actigraphy' },
   { to: '/settings', icon: Settings, label: 'Settings' },
 ]
 

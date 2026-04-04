@@ -1,7 +1,7 @@
 import { NavLink } from 'react-router-dom'
 import {
   LayoutDashboard, Brain, Upload, Radio,
-  Lightbulb, HeartPulse, Settings
+  Lightbulb, HeartPulse, Settings, Activity
 } from 'lucide-react'
 
 const items = [
@@ -11,6 +11,7 @@ const items = [
   { to: '/monitoring', icon: Radio, label: 'Live' },
   { to: '/explainability', icon: Lightbulb, label: 'XAI' },
   { to: '/recommendations', icon: HeartPulse, label: 'Tips' },
+  { to: '/actigraphy', icon: Activity, label: 'Motion' },
   { to: '/settings', icon: Settings, label: 'More' },
 ]
 

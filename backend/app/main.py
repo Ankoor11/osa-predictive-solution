@@ -26,7 +26,12 @@ from fastapi.responses import JSONResponse
 
 from app.core.config import settings
 from app.routes import explain, predict, timeseries
+<<<<<<< Updated upstream
 from app.routes import physiological_routes, physiological_ws, ippg_routes
+=======
+from app.routes import physiological_routes, physiological_ws
+from app.routes import actigraphy_routes
+>>>>>>> Stashed changes
 from app.services.model_loader import ModelRegistry
 
 # ─── Logging ────────────────────────────────────────────────────────────────────
@@ -92,11 +97,17 @@ async def global_exception_handler(request: Request, exc: Exception) -> JSONResp
 app.include_router(predict.router, prefix="/api/v1", tags=["Prediction"])
 app.include_router(timeseries.router, prefix="/api/v1", tags=["Time-Series"])
 app.include_router(explain.router, prefix="/api/v1", tags=["Explainability"])
+<<<<<<< Updated upstream
 app.include_router(ippg_routes.router, tags=["IPPG"])
+=======
+app.include_router(actigraphy_routes.router, prefix="/api/v1", tags=["Actigraphy"])
+app.include_router(physiological_routes.router, prefix="/api/v1", tags=["Physiological"])
+app.include_router(physiological_ws.router, tags=["Physiological WS"])
+>>>>>>> Stashed changes
 
 
 # ─── Health check ────────────────────────────────────────────────────────────────
-@app.get("/health", tags=["System"])
+@app.get("/api/health", tags=["System"])
 async def health() -> dict[str, str]:
     """Liveness probe – returns 200 when the server is up and models are loaded."""
     registry_status = ModelRegistry.status()

@@ -9,6 +9,7 @@ import Explainability from './pages/Explainability'
 import Recommendations from './pages/Recommendations'
 import Settings from './pages/Settings'
 import WebSensor from './pages/WebSensor'
+import Actigraphy from './pages/Actigraphy'
 
 export default function App() {
   return (
@@ -23,6 +24,7 @@ export default function App() {
           <Route path="/sensor" element={<WebSensor />} />
           <Route path="/explainability" element={<Explainability />} />
           <Route path="/recommendations" element={<Recommendations />} />
+          <Route path="/actigraphy" element={<Actigraphy />} />
           <Route path="/settings" element={<Settings />} />
         </Routes>
       </main>

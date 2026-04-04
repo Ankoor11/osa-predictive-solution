@@ -6,7 +6,7 @@ import {
 } from 'recharts'
 import {
   TrendingUp, TrendingDown, Clock, Play,
-  Upload, ArrowRight, Heart, Activity, Moon, Volume2
+  Upload, ArrowRight, Heart, Activity, Moon, Volume2, Camera
 } from 'lucide-react'
 import RiskScoreRing from '../components/common/RiskScoreRing'
 import { SkeletonCard, SkeletonRing } from '../components/common/Skeleton'
@@ -302,7 +302,7 @@ export default function Dashboard() {
       </div>
 
       {/* CTA Buttons */}
-      <div className="grid-cards grid-cards-2">
+      <div className="grid-cards grid-cards-3">
         <Link to="/predict" className="card card-hoverable animate-fade-in" style={{
           textDecoration: 'none',
           display: 'flex',
@@ -328,7 +328,7 @@ export default function Dashboard() {
                 Run New Prediction
               </div>
               <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
-                Enter your health data for risk analysis
+                Enter health data for risk analysis
               </div>
             </div>
           </div>
@@ -360,11 +360,43 @@ export default function Dashboard() {
                 Upload Wearable Data
               </div>
               <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
-                Import CSV from your mobile health app
+                Import CSV from your health app
               </div>
             </div>
           </div>
           <ArrowRight size={20} color="var(--risk-low)" />
+        </Link>
+
+        <Link to="/actigraphy" className="card card-hoverable animate-fade-in" style={{
+          textDecoration: 'none',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          background: 'linear-gradient(135deg, rgba(239,68,68,0.08), rgba(245,158,11,0.05))',
+          borderColor: 'rgba(239,68,68,0.2)',
+        }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+            <div style={{
+              width: 48,
+              height: 48,
+              borderRadius: 'var(--radius-md)',
+              background: 'linear-gradient(135deg, #ef4444, #f59e0b)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}>
+              <Camera size={22} color="white" />
+            </div>
+            <div>
+              <div style={{ fontWeight: 700, color: 'var(--text-primary)', fontSize: '1rem' }}>
+                Motion Monitoring
+              </div>
+              <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
+                Real-time camera actigraphy analysis
+              </div>
+            </div>
+          </div>
+          <ArrowRight size={20} color="var(--risk-high)" />
         </Link>
       </div>
     </div>
