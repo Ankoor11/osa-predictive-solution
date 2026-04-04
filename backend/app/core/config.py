@@ -45,11 +45,11 @@ class Settings(BaseSettings):
         return v  # type: ignore[return-value]
 
     # ── Model Paths ────────────────────────────────────────────────────────────
-    static_model_path: str = "../model_artifacts/xgboost_model.pkl"
-    static_label_encoder_path: str = "../model_artifacts/label_encoders.pkl"
-    static_model_metadata_path: str = "../model_artifacts/model_metadata.json"
-    ts_model_path: str = "../models/ts_model.pkl"
-    ts_feature_cols_path: str = "../osa_feature_cols.json"
+    static_model_path: str = "model_artifacts/xgboost_model.pkl"
+    static_label_encoder_path: str = "model_artifacts/label_encoders.pkl"
+    static_model_metadata_path: str = "model_artifacts/model_metadata.json"
+    ts_model_path: str = "backend/models/ts_model.pkl"
+    ts_feature_cols_path: str = "osa_feature_cols.json"
 
     # ── Fusion ─────────────────────────────────────────────────────────────────
     fusion_w1: float = 0.6
